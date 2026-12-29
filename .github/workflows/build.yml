@@ -1,0 +1,28 @@
+name: ESP-IDF build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: ["v5.3.2", "v5.4.2"]
+        target: [esp32s3, esp32c3]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build with ESP-IDF ${{ matrix.idf }} for ${{ matrix.target }}
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: ${{ matrix.target }}
+          path: "."
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ matrix.target }}-${{ matrix.idf }}
+          path: build/*.bin

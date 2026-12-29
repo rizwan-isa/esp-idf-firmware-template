@@ -1,0 +1,24 @@
+menu "Firmware template"
+
+    config ES_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Leave empty to skip Wi-Fi at boot. Do not commit real credentials.
+
+    config ES_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config ES_OTA_URL
+        string "Firmware update URL (HTTPS)"
+        default ""
+        help
+            HTTPS URL of the new app image. Leave empty to disable update checks.
+
+    config ES_OTA_CHECK_PERIOD_S
+        int "Seconds between update checks"
+        default 3600
+        range 60 86400
+
+endmenu

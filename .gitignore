@@ -1,0 +1,47 @@
+# ESP-IDF build outputs and generated configuration
+/build*/
+sdkconfig
+sdkconfig.*
+!sdkconfig.defaults
+
+# ESP-IDF component manager
+dependencies.lock
+managed_components/
+
+# Compiled and packaged firmware
+*.o
+*.obj
+*.elf
+*.bin
+*.map
+*.log
+
+# Scratch verification and build outputs
+_verify/
+build/
+dist/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets and local environment
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.bak
+.DS_Store
+Thumbs.db
