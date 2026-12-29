@@ -43,14 +43,8 @@ Do not commit real Wi-Fi credentials. Keep them in a local `sdkconfig`, which is
 ## Checked with
 
 - ESP-IDF v5.4.2: clean build for ESP32-S3 (app 0x3a2d0 bytes) and ESP32-C3 (app 0x345c0 bytes), no compiler warnings.
-- Not flashed to hardware. The GitHub Actions workflow is written but has not run on GitHub.
+- Not flashed to hardware. The GitHub Actions build workflow runs on every push and passes.
 
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
-
----
-
-**Need a custom board or firmware? Engineering Services — [rizwan-isa.github.io](https://rizwan-isa.github.io)**
-
-Embedded firmware for ESP32, STM32 and RP2040, OTA updates, bring-up, and multilayer KiCad PCB design with JLCPCB production packages.
